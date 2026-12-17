@@ -91,27 +91,27 @@ COLUMN_NAMES = {
 # ---------------------------------------------- hallazgos del EDA (fase 1)
 FINDINGS = {
     "evolucion": (
-        "Hallazgo del EDA: diciembre está un 57.9 % por encima de la "
+        "Diciembre está un 57.9 % por encima de la "
         "tendencia. De enero a octubre, las unidades caen 17.2 % en 2014 y "
         "26.1 % en 2015, mientras los ingresos suben 10.5 % en 2014."),
     "tiendas": (
-        "Hallazgo del EDA: las tiendas son muy heterogéneas. La 31 (Moskva) "
+        "Las tiendas son muy heterogéneas. La 31 (Moskva) "
         "vende unas 5.8 veces la mediana y Moscú concentra el 33.3 % de "
         "los ingresos."),
     "categorias": (
-        "Hallazgo del EDA: Videojuegos domina con el 36.6 % de las unidades "
+        "Videojuegos domina con el 36.6 % de las unidades "
         "y el 48.0 % de los ingresos. Consolas pesa 0.9 % en unidades pero "
         "15.5 % en ingresos."),
     "productos": (
-        "Hallazgo del EDA: las ventas están concentradas. El 17.8 % de los "
+        "Las ventas están concentradas. El 17.8 % de los "
         "productos genera el 80 % de las unidades, y los lanzamientos (GTA "
         "V, PS4, The Witcher 3) marcan los picos."),
     "heatmap": (
-        "Hallazgo del EDA: Cine pierde peso (de 29.2 % de las unidades en "
+        "Cine pierde peso (de 29.2 % de las unidades en "
         "2013 a 20.8 % en 2015) y Regalos lo gana (de 12.6 % a 19.4 %). "
         "Varias tiendas abren o cierran dentro del periodo."),
     "estacionalidad": (
-        "Hallazgo del EDA: el pico de fin de año es el patrón estacional "
+        "El pico de fin de año es el patrón estacional "
         "más fuerte; noviembre supera a octubre en los dos años con datos."),
 }
 

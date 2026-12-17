@@ -65,7 +65,7 @@ def render_filters(shops: pd.DataFrame, categories: pd.DataFrame,
         "etiqueta_es"].to_dict()
     category_options = sorted(categories["nombre_es"])
 
-    columns = st.columns([3.2, 2.2, 2.8, 1.4, 3.4],
+    columns = st.columns([3.0, 2.2, 2.6, 1.8, 3.4],
                          vertical_alignment="bottom")
     with columns[0]:
         chosen_shops = st.multiselect(

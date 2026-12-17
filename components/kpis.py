@@ -5,7 +5,7 @@ import streamlit as st
 
 from services.data import Summary, kpi_deltas, truncate
 
-VALUE_MAX = 24
+VALUE_MAX = 18
 
 DELTA_TEXT = "vs. total"
 DELTA_HELP = ("Variación porcentual contra el mismo KPI sin filtros: "
@@ -71,20 +71,23 @@ def render_kpis(current: Summary, total: Summary, active: bool,
         ("Ingresos (RUB)", _money(current.ingresos), "ingresos",
          "Suma de precio × unidades, en rublos. " + DELTA_HELP,
          ":material/payments:"),
-        ("Ventas mensuales promedio", _number(current.promedio_mensual),
+        ("Promedio mensual", _number(current.promedio_mensual),
          "promedio_mensual",
          "Unidades del periodo entre el número de meses. " + DELTA_HELP,
          ":material/calendar_month:"),
-        ("Tienda con más ventas", shop_value, "top_tienda",
+        ("Tienda líder", shop_value, "top_tienda",
          shop_help + " La variación compara sus unidades con las de la "
          "tienda líder sin filtros.", ":material/storefront:"),
-        ("Producto con más ventas", item_value, "top_producto",
+        ("Producto líder", item_value, "top_producto",
          item_help + " La variación compara sus unidades con las del "
          "producto líder sin filtros.", ":material/star:"),
     ]
-    with st.container(horizontal=True):
-        for label, value, key, help_text, icon in metrics:
-            delta = _delta(deltas.get(key))
+    columns = st.columns(len(metrics))
+    for column, (label, value, key, help_text, icon) in zip(
+            columns, metrics, strict=True):
+        delta = _delta(deltas.get(key))
+        with column:
             st.metric(label, value, delta=delta, delta_color="off",
                       delta_description=DELTA_TEXT if active else None,
-                      help=help_text, icon=icon, border=True)
+                      help=help_text, icon=icon, border=True,
+                      height="stretch")

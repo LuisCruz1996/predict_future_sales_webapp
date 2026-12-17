@@ -283,6 +283,66 @@ def feature_range(name: str, typical: Mapping[str, Any]
     return low, float(observed["maximo"])
 
 
+def store_range(name: str, store: Mapping[str, pd.DataFrame]
+                ) -> tuple[float, float] | None:
+    """Rango de una media o del precio en las tablas del feature store.
+
+    Args:
+        name: Columna del modelo.
+        store: Tablas de :func:`load_feature_store`.
+
+    Returns:
+        Mínimo y máximo, o ``None`` si la columna no sale de una tabla.
+    """
+    if name == "item_price_mean":
+        values = store["productos"]["item_price_mean"]
+    else:
+        base = name.rsplit("_lag_", 1)[0]
+        if base not in MEAN_TABLES:
+            return None
+        values = store[MEAN_TABLES[base][0]][base]
+    values = values.dropna()
+    return float(values.min()), float(values.max())
+
+
+def editable_ranges(typical: Mapping[str, Any],
+                    store: Mapping[str, pd.DataFrame]
+                    ) -> dict[str, tuple[float, float]]:
+    """Rangos fijos de los controles del formulario.
+
+    Las medias y el precio usan la unión del rango del entrenamiento y
+    del feature store, para que cualquier valor calculado desde el
+    historial quepa en su slider.
+
+    Args:
+        typical: Contenido de ``valores_tipicos.json``.
+        store: Tablas de :func:`load_feature_store`.
+
+    Returns:
+        Columna → (mínimo, máximo).
+    """
+    ranges = {}
+    for name in HISTORY_FEATURES:
+        low, high = feature_range(name, typical)
+        extra = store_range(name, store)
+        if extra is not None:
+            low, high = min(low, extra[0]), max(high, extra[1])
+            if name == "item_price_mean":
+                low = max(low, 0.01)
+        ranges[name] = (low, high)
+    return ranges
+
+
+@st.cache_data(show_spinner=False)
+def control_ranges() -> dict[str, tuple[float, float]]:
+    """Rangos de los controles (cacheado).
+
+    Returns:
+        Columna → (mínimo, máximo).
+    """
+    return editable_ranges(load_typical_values(), load_feature_store())
+
+
 # ---------------------------------------------------------- coherencia
 def is_missing(value: Any) -> bool:
     """Indica si un valor es faltante (``"NA"``, ``None`` o ``NaN``).

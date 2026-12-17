@@ -497,3 +497,59 @@ def product_summary(filters: Filters,
     if top.empty:
         return top, None, 0.0
     return top, int(top.loc[0, "item_id"]), float(top.loc[0, "unidades"])
+
+
+# ------------------------------------------------------------ predicción
+@st.cache_data(show_spinner=False)
+def product_labels() -> dict[int, str]:
+    """Etiqueta ``ID – nombre`` de cada producto.
+
+    Returns:
+        item_id → etiqueta (nombre en ruso).
+    """
+    products = load_products()
+    labels = products["item_id"].astype(str) + SEPARATOR \
+        + products["item_name"].map(lambda name: truncate(name, 80))
+    return dict(zip(products["item_id"].astype(int), labels, strict=True))
+
+
+@st.cache_data(show_spinner=False)
+def product_options(category: str | None = None) -> list[int]:
+    """IDs de producto para la lista desplegable, ordenados por ID.
+
+    Args:
+        category: Categoría principal en español, o ``None`` para todas.
+
+    Returns:
+        IDs de producto.
+    """
+    products = load_products()
+    if category:
+        products = products[products["categoria"] == category]
+    return sorted(products["item_id"].astype(int).tolist())
+
+
+def pair_history(product_sales: pd.DataFrame, shop_id: int, item_id: int,
+                 first_block: int, last_block: int) -> pd.DataFrame:
+    """Unidades mensuales de un par tienda-producto, con ceros.
+
+    Args:
+        product_sales: Ventas por mes, tienda y producto.
+        shop_id: ID de la tienda.
+        item_id: ID del producto.
+        first_block: Primer mes (índice).
+        last_block: Último mes (índice, incluido).
+
+    Returns:
+        date_block_num, mes (``nov 2014``...) y unidades.
+    """
+    mask = ((product_sales["shop_id"] == shop_id)
+            & (product_sales["item_id"] == item_id)
+            & product_sales["date_block_num"].between(first_block,
+                                                      last_block))
+    blocks = pd.RangeIndex(first_block, last_block + 1,
+                           name="date_block_num")
+    history = (product_sales[mask].groupby("date_block_num")["unidades"]
+               .sum().reindex(blocks, fill_value=0).reset_index())
+    history["mes"] = history["date_block_num"].map(month_label)
+    return history

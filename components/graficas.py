@@ -241,3 +241,32 @@ def seasonality_chart(season: pd.DataFrame, palette: Palette) -> go.Figure:
                      col=1)
     _layout(fig, CHART_HEIGHT + 160)
     return fig
+
+
+def pair_history_chart(history: pd.DataFrame, prediction: float,
+                       prediction_label: str, palette: Palette) -> go.Figure:
+    """Ventas recientes del par y la predicción del mes siguiente.
+
+    Args:
+        history: Salida de ``services.data.pair_history``.
+        prediction: Unidades estimadas.
+        prediction_label: Mes de la predicción (``nov 2015``).
+        palette: Colores del tema activo.
+
+    Returns:
+        Barras de los meses reales y la predicción en color de acento.
+    """
+    fig = go.Figure()
+    fig.add_trace(go.Bar(
+        x=history["mes"], y=history["unidades"], name="Ventas reales",
+        marker_color=palette.series,
+        hovertemplate="%{x}<br>%{y:,.0f} unidades<extra></extra>"))
+    fig.add_trace(go.Bar(
+        x=[prediction_label], y=[prediction], name="Predicción",
+        marker_color=palette.accent,
+        hovertemplate="%{x} (predicción)<br>%{y:,.2f} unidades"
+                      "<extra></extra>"))
+    fig.update_xaxes(title_text="Mes", type="category", tickangle=-45)
+    fig.update_yaxes(title_text="Unidades", rangemode="tozero")
+    _layout(fig, 300, legend=True)
+    return fig

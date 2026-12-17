@@ -23,6 +23,98 @@
     "item_age": 13.0,
     "shop_age": 20.0
   },
+  "rangos": {
+    "pair_lag_1": {
+      "minimo": 0.0,
+      "maximo": 20.0,
+      "p99": 6.0
+    },
+    "pair_lag_2": {
+      "minimo": 0.0,
+      "maximo": 20.0,
+      "p99": 6.0
+    },
+    "pair_lag_3": {
+      "minimo": 0.0,
+      "maximo": 20.0,
+      "p99": 6.0
+    },
+    "pair_lag_6": {
+      "minimo": 0.0,
+      "maximo": 20.0,
+      "p99": 7.0
+    },
+    "pair_lag_12": {
+      "minimo": 0.0,
+      "maximo": 20.0,
+      "p99": 8.0
+    },
+    "item_lag_1": {
+      "minimo": 0.0,
+      "maximo": 19.40909,
+      "p99": 4.22
+    },
+    "item_lag_2": {
+      "minimo": 0.0,
+      "maximo": 19.40909,
+      "p99": 4.38
+    },
+    "item_lag_3": {
+      "minimo": 0.0,
+      "maximo": 19.40909,
+      "p99": 4.571429
+    },
+    "shop_lag_1": {
+      "minimo": 0.000303,
+      "maximo": 1.799243,
+      "p99": 1.13167
+    },
+    "shop_lag_12": {
+      "minimo": 0.000303,
+      "maximo": 1.52726,
+      "p99": 1.117814
+    },
+    "cat_lag_1": {
+      "minimo": 0.097313,
+      "maximo": 3.118926,
+      "p99": 0.9499660134315491
+    },
+    "cat_lag_12": {
+      "minimo": 0.100025,
+      "maximo": 3.118926,
+      "p99": 1.1010304689407349
+    },
+    "shopcat_lag_1": {
+      "minimo": 0.0,
+      "maximo": 11.538462,
+      "p99": 1.531532
+    },
+    "shopcat_lag_12": {
+      "minimo": 0.0,
+      "maximo": 11.230769,
+      "p99": 1.725473
+    },
+    "item_price_mean": {
+      "minimo": 4.125,
+      "maximo": 34823.332031,
+      "p99": 5670.323242
+    },
+    "months_since_last_sale": {
+      "minimo": 1.0,
+      "maximo": 33.0,
+      "p99": 23.0
+    },
+    "item_age": {
+      "minimo": 0,
+      "maximo": 33,
+      "p99": 32.0
+    },
+    "shop_age": {
+      "minimo": 0,
+      "maximo": 33,
+      "p99": 33.0
+    }
+  },
   "categoricas_moda": {
     "shop_id": 2,
     "item_category_id": 40,

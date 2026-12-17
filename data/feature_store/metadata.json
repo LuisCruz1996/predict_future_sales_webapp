@@ -60,7 +60,8 @@
     "medias_tienda_categoria": "Valor de shopcat_lag_* por mes, tienda y categoría principal.",
     "historial_pares": "Último mes con unidades > 0 de cada par tienda-producto.",
     "productos": "Subcategoría, categoría principal, primer mes con ventas, item_price_mean y precio mediano (referencia, no lo usa el modelo).",
-    "tiendas": "Primer mes con ventas de cada tienda."
+    "tiendas": "Primer mes con ventas de cada tienda.",
+    "verificacion_pares": "Muestra de 1,000 pares del mes objetivo con las variables de build_feature_frame (referencia para pruebas)."
   },
   "reglas": {
     "pair_lag_k": "Si la tienda está en tiendas_activas y el producto en productos_activos del mes objetivo - k: valor de ventas_pares o 0; si no, null.",

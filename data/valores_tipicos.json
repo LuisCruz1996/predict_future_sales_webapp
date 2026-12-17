@@ -1,0 +1,34 @@
+{
+  "meses": [
+    12,
+    33
+  ],
+  "numericas_mediana": {
+    "pair_lag_1": 0.0,
+    "pair_lag_2": 0.0,
+    "pair_lag_3": 0.0,
+    "pair_lag_6": 0.0,
+    "pair_lag_12": 0.0,
+    "item_lag_1": 0.125,
+    "item_lag_2": 0.133333,
+    "item_lag_3": 0.14,
+    "shop_lag_1": 0.229906,
+    "shop_lag_12": 0.242135,
+    "cat_lag_1": 0.212176,
+    "cat_lag_12": 0.221425,
+    "shopcat_lag_1": 0.174893,
+    "shopcat_lag_12": 0.192083,
+    "item_price_mean": 362.122894,
+    "months_since_last_sale": 3.0,
+    "item_age": 13.0,
+    "shop_age": 20.0
+  },
+  "categoricas_moda": {
+    "shop_id": 2,
+    "item_category_id": 40,
+    "month": 1,
+    "categoria_principal": "Cine",
+    "ciudad": "Moskva",
+    "tipo_tienda": "Física"
+  }
+}

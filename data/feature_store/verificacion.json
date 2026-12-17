@@ -1,0 +1,33 @@
+{
+  "pares_comparados": 1000,
+  "mes": 34,
+  "variables": 21,
+  "tolerancia": 1e-06,
+  "pares_con_algun_null": 737,
+  "pares_sin_pair_lag_1": 188,
+  "diferencia_absoluta_maxima": 0.0,
+  "diferencias_por_variable": {
+    "pair_lag_1": 0,
+    "pair_lag_2": 0,
+    "pair_lag_3": 0,
+    "pair_lag_6": 0,
+    "pair_lag_12": 0,
+    "item_lag_1": 0,
+    "item_lag_2": 0,
+    "item_lag_3": 0,
+    "shop_lag_1": 0,
+    "shop_lag_12": 0,
+    "cat_lag_1": 0,
+    "cat_lag_12": 0,
+    "shopcat_lag_1": 0,
+    "shopcat_lag_12": 0,
+    "item_price_mean": 0,
+    "months_since_last_sale": 0,
+    "item_age": 0,
+    "shop_age": 0,
+    "month": 0,
+    "shop_id": 0,
+    "item_category_id": 0
+  },
+  "coinciden": true
+}

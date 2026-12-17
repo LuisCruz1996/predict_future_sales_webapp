@@ -1,0 +1,78 @@
+{
+  "mes_objetivo": 34,
+  "mes_del_anio": 11,
+  "meses_por_lag": {
+    "pair": {
+      "1": 33,
+      "2": 32,
+      "3": 31,
+      "6": 28,
+      "12": 22
+    },
+    "item": {
+      "1": 33,
+      "2": 32,
+      "3": 31
+    },
+    "shop": {
+      "1": 33,
+      "12": 22
+    },
+    "cat": {
+      "1": 33,
+      "12": 22
+    },
+    "shopcat": {
+      "1": 33,
+      "12": 22
+    }
+  },
+  "orden_columnas_modelo": [
+    "pair_lag_1",
+    "pair_lag_2",
+    "pair_lag_3",
+    "pair_lag_6",
+    "pair_lag_12",
+    "item_lag_1",
+    "item_lag_2",
+    "item_lag_3",
+    "shop_lag_1",
+    "shop_lag_12",
+    "cat_lag_1",
+    "cat_lag_12",
+    "shopcat_lag_1",
+    "shopcat_lag_12",
+    "item_price_mean",
+    "months_since_last_sale",
+    "item_age",
+    "shop_age",
+    "month",
+    "shop_id",
+    "item_category_id"
+  ],
+  "archivos": {
+    "ventas_pares": "item_cnt_month (recortado a [0, 20]) de los pares con valor distinto de 0 en los meses de pair_lag_*.",
+    "tiendas_activas": "Tiendas con ventas en cada mes de pair_lag_*.",
+    "productos_activos": "Productos con ventas en cada mes de pair_lag_*.",
+    "medias_producto": "Valor de item_lag_* por mes y producto.",
+    "medias_tienda": "Valor de shop_lag_* por mes y tienda.",
+    "medias_categoria": "Valor de cat_lag_* por mes y categoría principal.",
+    "medias_tienda_categoria": "Valor de shopcat_lag_* por mes, tienda y categoría principal.",
+    "historial_pares": "Último mes con unidades > 0 de cada par tienda-producto.",
+    "productos": "Subcategoría, categoría principal, primer mes con ventas, item_price_mean y precio mediano (referencia, no lo usa el modelo).",
+    "tiendas": "Primer mes con ventas de cada tienda."
+  },
+  "reglas": {
+    "pair_lag_k": "Si la tienda está en tiendas_activas y el producto en productos_activos del mes objetivo - k: valor de ventas_pares o 0; si no, null.",
+    "item_lag_k / shop_lag_k / cat_lag_k / shopcat_lag_k": "Valor de la tabla de medias en el mes objetivo - k; null si no existe.",
+    "item_price_mean": "Valor de productos; null si no existe.",
+    "months_since_last_sale": "mes objetivo - ultima_venta; null si el par no está en historial_pares.",
+    "item_age / shop_age": "mes objetivo - primera_venta; 0 si no hay ventas previas.",
+    "month": "Mes del año del mes objetivo.",
+    "unificacion_tiendas": {
+      "0": 57,
+      "1": 58,
+      "11": 10
+    }
+  }
+}

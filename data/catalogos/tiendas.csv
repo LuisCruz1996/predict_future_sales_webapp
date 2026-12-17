@@ -1,0 +1,61 @@
+shop_id,nombre_original,shop_id_unificado,ciudad,tipo_tienda,activa_oct_2015
+0,"!Якутск Орджоникидзе, 56 фран",57,Yakutsk,Física,False
+1,"!Якутск ТЦ ""Центральный"" фран",58,Yakutsk,Física,False
+2,"Адыгея ТЦ ""Мега""",2,Adygeya,Física,True
+3,"Балашиха ТРК ""Октябрь-Киномир""",3,Balashikha,Física,True
+4,"Волжский ТЦ ""Волга Молл""",4,Volzhsky,Física,True
+5,"Вологда ТРЦ ""Мармелад""",5,Vologda,Física,True
+6,"Воронеж (Плехановская, 13)",6,Voronezh,Física,True
+7,"Воронеж ТРЦ ""Максимир""",7,Voronezh,Física,True
+8,"Воронеж ТРЦ Сити-Парк ""Град""",8,Voronezh,Física,False
+9,Выездная Торговля,9,Online/Otros,Online/Otros,True
+10,Жуковский ул. Чкалова 39м?,10,Zhukovsky,Física,True
+11,Жуковский ул. Чкалова 39м²,10,Zhukovsky,Física,False
+12,Интернет-магазин ЧС,12,Online/Otros,Online/Otros,True
+13,"Казань ТЦ ""Бехетле""",13,Kazan,Física,False
+14,"Казань ТЦ ""ПаркХаус"" II",14,Kazan,Física,True
+15,"Калуга ТРЦ ""XXI век""",15,Kaluga,Física,True
+16,"Коломна ТЦ ""Рио""",16,Kolomna,Física,True
+17,"Красноярск ТЦ ""Взлетка Плаза""",17,Krasnoyarsk,Física,False
+18,"Красноярск ТЦ ""Июнь""",18,Krasnoyarsk,Física,True
+19,"Курск ТЦ ""Пушкинский""",19,Kursk,Física,True
+20,"Москва ""Распродажа""",20,Moskva,Física,True
+21,"Москва МТРЦ ""Афи Молл""",21,Moskva,Física,True
+22,Москва Магазин С21,22,Moskva,Física,True
+23,"Москва ТК ""Буденовский"" (пав.А2)",23,Moskva,Física,False
+24,"Москва ТК ""Буденовский"" (пав.К7)",24,Moskva,Física,True
+25,"Москва ТРК ""Атриум""",25,Moskva,Física,True
+26,"Москва ТЦ ""Ареал"" (Беляево)",26,Moskva,Física,True
+27,"Москва ТЦ ""МЕГА Белая Дача II""",27,Moskva,Física,False
+28,"Москва ТЦ ""МЕГА Теплый Стан"" II",28,Moskva,Física,True
+29,"Москва ТЦ ""Новый век"" (Новокосино)",29,Moskva,Física,False
+30,"Москва ТЦ ""Перловский""",30,Moskva,Física,False
+31,"Москва ТЦ ""Семеновский""",31,Moskva,Física,True
+32,"Москва ТЦ ""Серебряный Дом""",32,Moskva,Física,False
+33,"Мытищи ТРК ""XL-3""",33,Mytishchi,Física,False
+34,"Н.Новгород ТРЦ ""РИО""",34,Nizhny Novgorod,Física,True
+35,"Н.Новгород ТРЦ ""Фантастика""",35,Nizhny Novgorod,Física,True
+36,"Новосибирск ТРЦ ""Галерея Новосибирск""",36,Novosibirsk,Física,True
+37,"Новосибирск ТЦ ""Мега""",37,Novosibirsk,Física,True
+38,"Омск ТЦ ""Мега""",38,Omsk,Física,True
+39,"РостовНаДону ТРК ""Мегацентр Горизонт""",39,Rostov-na-Donu,Física,True
+40,"РостовНаДону ТРК ""Мегацентр Горизонт"" Островной",40,Rostov-na-Donu,Física,False
+41,"РостовНаДону ТЦ ""Мега""",41,Rostov-na-Donu,Física,True
+42,"СПб ТК ""Невский Центр""",42,Sankt-Peterburg,Física,True
+43,"СПб ТК ""Сенная""",43,Sankt-Peterburg,Física,False
+44,"Самара ТЦ ""Мелодия""",44,Samara,Física,True
+45,"Самара ТЦ ""ПаркХаус""",45,Samara,Física,True
+46,"Сергиев Посад ТЦ ""7Я""",46,Sergiyev Posad,Física,True
+47,"Сургут ТРЦ ""Сити Молл""",47,Surgut,Física,True
+48,"Томск ТРЦ ""Изумрудный Город""",48,Tomsk,Física,True
+49,"Тюмень ТРЦ ""Кристалл""",49,Tyumen,Física,True
+50,"Тюмень ТЦ ""Гудвин""",50,Tyumen,Física,True
+51,"Тюмень ТЦ ""Зеленый Берег""",51,Tyumen,Física,False
+52,"Уфа ТК ""Центральный""",52,Ufa,Física,True
+53,"Уфа ТЦ ""Семья"" 2",53,Ufa,Física,True
+54,"Химки ТЦ ""Мега""",54,Khimki,Física,False
+55,Цифровой склад 1С-Онлайн,55,Online/Otros,Online/Otros,True
+56,"Чехов ТРЦ ""Карнавал""",56,Chekhov,Física,True
+57,"Якутск Орджоникидзе, 56",57,Yakutsk,Física,True
+58,"Якутск ТЦ ""Центральный""",58,Yakutsk,Física,True
+59,"Ярославль ТЦ ""Альтаир""",59,Yaroslavl,Física,True

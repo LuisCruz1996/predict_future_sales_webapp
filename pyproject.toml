@@ -1,0 +1,24 @@
+[project]
+name = "predict_future_sales_webapp"
+version = "1.0.0"
+description = "Web app con dashboard y predicción (Predict Future Sales)"
+authors = [{ name = "Luis Manuel Cruz" }]
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = "~=3.11.0"
+
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+src = ["core", "services", "components", "views", "tests"]
+
+[tool.ruff.lint]
+extend-select = ["E", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "services", "components", "views"]
+force-sort-within-sections = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

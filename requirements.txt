@@ -1,0 +1,16 @@
+# Entorno: env_future_sales_webapp (Python 3.11)
+# conda create -n env_future_sales_webapp -c conda-forge python=3.11 pip
+# pip install -r requirements.txt
+
+# --- Web app ---
+streamlit==1.68.0
+plotly==7.2.0
+requests==2.34.2
+
+# --- Datos ---
+pandas==3.1.1
+pyarrow==26.0.1
+
+# --- Desarrollo ---
+pytest==9.2.0
+ruff==0.17.8

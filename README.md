@@ -1,5 +1,13 @@
 # Predict Future Sales Web App
 
+## Entregables del Proyecto 3
+
+| Entregable | Repositorio |
+|---|---|
+| API de predicción (FastAPI) | [predict_future_sales_api](https://github.com/LuisCruz1996/predict_future_sales_api) |
+| Web app con dashboard y predicción (Streamlit) | [predict_future_sales_webapp](https://github.com/LuisCruz1996/predict_future_sales_webapp) |
+| Evidencia de funcionamiento | [Capturas](#evidencia-de-funcionamiento) |
+
 Web app en Streamlit para explorar las ventas históricas de 1C Company
 (enero 2013 a octubre 2015) y estimar las ventas de noviembre de 2015 con
 el [API de predicción](https://github.com/LuisCruz1996/predict_future_sales_api).
@@ -12,6 +20,53 @@ el [API de predicción](https://github.com/LuisCruz1996/predict_future_sales_api
 
 La web app nunca carga el modelo: arma las variables de entrada con el
 feature store local y para predecir siempre llama al API.
+
+## Evidencia de funcionamiento
+
+### Dashboard en tema oscuro
+
+![Dashboard en tema oscuro](docs/evidencias/01_dashboard.png)
+
+El Dashboard carga sin filtros con los KPIs del total y la evolución mensual
+con los diciembres resaltados; el indicador lateral muestra el API
+disponible.
+
+### Dashboard con filtros en tema claro
+
+![Dashboard con filtros en tema claro](docs/evidencias/02_dashboard_filtros.png)
+
+Con categoría y subcategoría filtradas, cada KPI muestra su variación contra
+el total; el menú de Streamlit muestra el cambio entre tema claro y oscuro.
+
+### Predicción de una combinación
+
+![Modal con la predicción de un par](docs/evidencias/03_modal_un_par.png)
+
+`/predict_one_row` responde y el modal muestra las unidades estimadas, la
+fecha y hora en formato dd/mm/aaaa - HH:mm:ss, el UUID y las ventas del par
+en los últimos 12 meses.
+
+### Predicción de varias combinaciones
+
+![Modal con la predicción de varios pares](docs/evidencias/04_modal_varios_pares.png)
+
+La matriz de 4 pares se envía a `/predict_multiple_rows` y el modal muestra
+una tabla con par, tienda, producto, predicción, fecha y UUID.
+
+### Documentación del API (Swagger)
+
+![Swagger del API](docs/evidencias/05_swagger.png)
+
+Desde `/docs`, el API responde 200 a `/predict_one_row` con el UUID, la
+predicción y la fecha.
+
+### API no disponible
+
+![Mensaje con el API apagado](docs/evidencias/06_api_no_disponible.png)
+
+Con el API detenido, Predecir muestra un mensaje claro con el comando para
+levantarlo y la app no se rompe. El indicador lateral se actualiza en
+hasta 15 s porque el estado de `/health` se guarda en caché.
 
 ## Instalación
 

@@ -1,0 +1,43 @@
+# Identidad visual: azul petróleo (marca y serie principal), grises
+# (superficies, texto secundario, contexto) y un acento naranja.
+# Tema claro y oscuro: el usuario puede cambiarlo en Settings.
+
+[server]
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "sans-serif"
+baseRadius = "medium"
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#006A83"
+linkColor = "#006A83"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF3F5"
+textColor = "#17252D"
+borderColor = "#D3DDE2"
+# Serie principal y acento (validados con el validador de paletas)
+chartCategoricalColors = ["#007C99", "#D9731A"]
+# Rampa de un solo tono (petróleo), de claro a oscuro: exactamente 10
+chartSequentialColors = [
+    "#E6F3F6", "#C7E5EC", "#A3D4E0", "#7CC1D2", "#53ACC2",
+    "#2B95AF", "#007C99", "#00677F", "#005166", "#003B4C",
+]
+
+[theme.dark]
+primaryColor = "#177E95"
+linkColor = "#5CC3D6"
+backgroundColor = "#10181D"
+secondaryBackgroundColor = "#1A252C"
+textColor = "#E3EBEF"
+borderColor = "#2C3A42"
+chartCategoricalColors = ["#22A0BA", "#E07B2E"]
+# En oscuro, el valor bajo queda cerca del fondo y el alto se aclara
+chartSequentialColors = [
+    "#14262D", "#173642", "#1A4757", "#1C586C", "#1E6A81",
+    "#208096", "#2596AD", "#4AADC1", "#78C4D3", "#A8DBE5",
+]

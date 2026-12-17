@@ -12,6 +12,7 @@ gatherUsageStats = false
 font = "sans-serif"
 baseRadius = "medium"
 showSidebarBorder = true
+metricValueFontSize = "1.6rem"
 
 [theme.light]
 primaryColor = "#006A83"
